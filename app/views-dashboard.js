@@ -65,9 +65,10 @@ export function renderDashboard(state, root, rerender) {
         ${topBudgets.map((b) => {
           const pct = percent(b.spent, b.planned);
           const over = b.spent > b.planned;
-          const near = !over && pct >= 85;
+          const full = !over && pct >= 100;
+          const near = !over && !full && pct >= 85;
           return `<div class="bar-row">
-            <div class="bar-head"><strong>${b.name}</strong><span>${money(b.spent)} of ${money(b.planned)}${over ? '<span class="pill over">over budget</span>' : near ? '<span class="pill ok">almost there</span>' : ''}</span></div>
+            <div class="bar-head"><strong>${b.name}</strong><span>${money(b.spent)} of ${money(b.planned)}${over ? '<span class="pill over">over budget</span>' : full ? '<span class="pill ok">fully used</span>' : near ? '<span class="pill ok">almost there</span>' : ''}</span></div>
             <div class="bar-track"><div class="bar-fill ${over ? 'over' : near ? 'near' : ''}" style="width:${Math.min(100, pct)}%"></div></div>
             <p class="bar-note">${over ? money(b.spent - b.planned) + ' over — see Budgets to fix it.' : money(b.planned - b.spent) + ' left · ' + pct + '% used'}</p>
           </div>`;
